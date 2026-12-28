@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AyanShop | Online Shopping Store</title>
+<meta name="description" content="Shop electronics, fashion, toys, home products and baking essentials at AyanShop.">
+<meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE">
+
+<!-- Add your approved Google AdSense publisher ID -->
+<!--
+<script async
+src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ID"
+crossorigin="anonymous"></script>
+-->
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#101014;color:white}
+header{background:#18181e;padding:18px 5%;display:flex;
+align-items:center;justify-content:space-between;gap:15px;
+flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:bold;color:white}
+.logo span{color:#ff303b}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+button{cursor:pointer}
+.search{display:flex;gap:5px}
+input,select,textarea{padding:12px;border-radius:6px;
+border:1px solid #444;background:#222;color:white}
+.search input{width:220px}
+.btn{background:#f12e3a;color:white;border:0;
+padding:12px 19px;border-radius:6px;font-weight:bold}
+.hero{padding:85px 8%;min-height:400px;
+background:linear-gradient(110deg,#100d10,#55151d);
+display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:55px;margin-bottom:18px}
+.hero h1 span{color:#ff3944}
+.hero p{color:#ddd;line-height:1.7;margin-bottom:25px}
+.hero-art{font-size:120px}
+.section{padding:55px 6%}
+.section h2{font-size:32px;margin-bottom:25px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{padding:10px 15px;border-radius:20px;
+border:1px solid #555;background:#222;color:white}
+.filters button.active{background:#ed303c;border-color:#ed303c}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#1d1d24;border:1px solid #333;
+border-radius:12px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#f33}
+.picture{height:145px;background:#29232a;
+display:grid;place-items:center;font-size:65px}
+.info{padding:16px}
+.info small{color:#ff5962}
+.info h3{margin:10px 0}
+.info p{font-size:13px;color:#bbb;min-height:40px;line-height:1.5}
+.price{font-size:18px;font-weight:bold;margin:15px 0}
+.card .btn{width:100%}
+.cart-panel{position:fixed;right:-420px;top:0;width:380px;
+max-width:95%;height:100%;background:#202027;
+padding:25px;z-index:30;overflow:auto;transition:.3s}
+.cart-panel.open{right:0}
+.cart-item{display:flex;justify-content:space-between;
+gap:10px;padding:13px 0;border-bottom:1px solid #444}
+.close{float:right;background:none;border:0;color:white;font-size:28px}
+.total{font-size:22px;margin:20px 0}
+footer{padding:45px 6%;background:#08080a;
+display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer a{display:block;color:#bbb;margin:10px 0;text-decoration:none}
+footer p{color:#aaa;margin-top:10px}
+footer h3{margin-bottom:12px}
+.chat-button{position:fixed;bottom:20px;right:20px;
+background:#ed303c;color:white;border:0;border-radius:30px;
+padding:16px 22px;z-index:40;font-weight:bold}
+.chat-window{display:none;position:fixed;right:20px;bottom:80px;
+width:320px;height:400px;background:#202027;
+border:1px solid #555;border-radius:12px;z-index:40;overflow:hidden}
+.chat-window.open{display:flex;flex-direction:column}
+.chat-head{padding:15px;background:#9d1e29;display:flex;
+justify-content:space-between;font-weight:bold}
+.chat-messages{flex:1;padding:12px;overflow:auto}
+.chat-messages p{padding:10px;background:#34343d;
+border-radius:8px;margin:8px 0;font-size:13px;line-height:1.5}
+.chat-window form{display:flex;padding:10px;gap:5px}
+.chat-window input{min-width:0;flex:1}
+.modal{display:none;position:fixed;inset:0;background:#000c;
+z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modal-content{background:#202027;padding:25px;border-radius:12px;
+width:450px;max-width:100%;max-height:90vh;overflow:auto}
+.modal-content label{display:block;margin:12px 0}
+.modal-content input,.modal-content textarea,
+.modal-content select{width:100%;margin-top:6px}
+.modal-content h2{margin-bottom:15px}
+.whatsapp{background:#159d55}
+@media(max-width:950px){.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+.products{grid-template-columns:repeat(2,1fr)}
+.hero h1{font-size:38px}.hero-art{font-size:65px}
+.search input{width:140px}
+footer{grid-template-columns:1fr}
+}
+@media(max-width:400px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="logo" href="#">AYAN<span>SHOP</span></a>
+
+ <form class="search" onsubmit="searchProducts(event)">
+  <input id="search" placeholder="Search products...">
+  <button class="btn">Search</button>
+ </form>
+
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#products">Products</a>
+  <a href="#policies">Policies</a>
+  <button class="btn" onclick="openCart()">Cart (<span id="count">0</span>)</button>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div>
+  <p>WELCOME TO AYANSHOP</p>
+  <h1>Shop Smart.<br><span>Live Better.</span></h1>
+  <p>Discover technology, fashion, toys, home essentials
+  and baking products at affordable prices.</p>
+  <a href="#products"><button class="btn">Shop Now</button></a>
+ </div>
+ <div class="hero-art">🛍️</div>
+</section>
+
+<section class="section" id="products">
+ <h2>Our Products</h2>
+
+ <div class="filters" id="filters">
+  <button class="active" onclick="filterCategory('All',this)">All</button>
+  <button onclick="filterCategory('Electronics',this)">Electronics</button>
+  <button onclick="filterCategory('Home',this)">Home</button>
+  <button onclick="filterCategory('Fashion',this)">Fashion</button>
+  <button onclick="filterCategory('Kids',this)">Kids</button>
+  <button onclick="filterCategory('Baking',this)">Baking</button>
+  <button onclick="filterCategory('Food',this)">Food</button>
+ </div>
+
+ <div class="products" id="productsGrid"></div>
+</section>
+
+<!-- Shopping cart -->
+<div class="cart-panel" id="cart">
+ <button class="close" onclick="closeCart()">×</button>
+ <h2>Your Shopping Cart</h2>
+ <div id="cartItems"></div>
+ <div class="total" id="total">Total: PKR 0</div>
+ <button class="btn" style="width:100%" onclick="checkout()">Checkout</button>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal" id="checkoutModal">
+ <div class="modal-content">
+  <button class="close" onclick="closeCheckout()">×</button>
+  <h2>Customer Checkout</h2>
+
+  <form id="orderForm">
+   <label>Full Name
+    <input id="customerName" required>
+   </label>
+   <label>Phone Number
+    <input id="customerPhone" placeholder="03XXXXXXXXX" required>
+   </label>
+   <label>Email
+    <input id="customerEmail" type="email">
+   </label>
+   <label>Delivery Address
+    <textarea id="customerAddress" required></textarea>
+   </label>
+   <label>Payment Method
+    <select id="payment">
+     <option>Cash on Delivery</option>
+     <option>Easypaisa - Merchant Payment Pending</option>
+     <option>JazzCash - Merchant Payment Pending</option>
+    </select>
+   </label>
+
+   <p style="color:#bbb;font-size:12px;margin:12px 0">
+   Online payment is not processed by this demo.
+   Gateway verification must be configured before accepting online payments.
+   </p>
+
+   <button class="btn whatsapp" type="submit" style="width:100%">
+    Send Order to WhatsApp
+   </button>
+  </form>
+ </div>
+</div>
+
+<!-- AI Assistant -->
+<div class="chat-window" id="chatWindow">
+ <div class="chat-head">
+  AyanShop AI Assistant
+  <button onclick="toggleChat()">×</button>
+ </div>
+ <div class="chat-messages" id="messages">
+  <p>Hello! What product are you looking for?</p>
+ </div>
+ <form onsubmit="askAI(event)">
+  <input id="aiInput" placeholder="Ask me anything..." required>
+  <button class="btn">Send</button>
+ </form>
+</div>
+
+<button class="chat-button" onclick="toggleChat()">✦ AI Assistant</button>
+
+<footer id="policies">
+ <div>
+  <h3>AyanShop</h3>
+  <p>Your online shopping destination.</p>
+  <p>WhatsApp: 03026331414</p>
+ </div>
+
+ <div>
+  <h3>Customer Policies</h3>
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#terms">Terms & Conditions</a>
+  <a href="#returns">Return & Refund Policy</a>
+  <a href="#shipping">Shipping Policy</a>
+  <a href="#commission">Commission Policy</a>
+ </div>
+
+ <div>
+  <h3>Payment Options</h3>
+  <p>Easypaisa</p>
+  <p>JazzCash</p>
+  <p>Cash on Delivery</p>
+  <a href="https://wa.me/923026331414">Contact on WhatsApp</a>
+ </div>
+</footer>
+
+<section class="section" id="privacy">
+ <h2>Privacy Policy</h2>
+ <p>We use customer information to process orders and provide support.
+ We do not request payment PINs or OTPs through this website.
+ Customize this policy to explain your actual data collection,
+ cookies, advertising and retention practices.</p>
+</section>
+
+<section class="section" id="terms">
+ <h2>Terms and Conditions</h2>
+ <p>Customers must provide accurate delivery information.
+ Product prices and availability may change.
+ Orders are subject to store confirmation and applicable law.</p>
+</section>
+
+<section class="section" id="returns">
+ <h2>Return and Refund Policy</h2>
+ <p>Contact customer support about damaged, defective or incorrect
+ products. Return eligibility and refund arrangements must be
+ confirmed by the store according to its published policy.</p>
+</section>
+
+<section class="section" id="shipping">
+ <h2>Shipping Policy</h2>
+ <p>Delivery charges, locations and estimated delivery times
+ should be confirmed with the store before placing an order.</p>
+</section>
+
+<section class="section" id="commission">
+ <h2>Commission Policy</h2>
+ <p>Commission is calculated according to the administrator's
+ configured rate. Seller settlements are subject to a separate
+ agreement and are not automatically paid by this frontend.</p>
+</section>
+
+<script>
+const WHATSAPP = "923026331414";
+
+const products = [
+{id:1,name:"Bluetooth Headphones",category:"Electronics",price:5499,icon:"🎧",desc:"Wireless headphones with quality sound."},
+{id:2,name:"Smart Watch",category:"Electronics",price:6999,icon:"⌚",desc:"Smart fitness and notification watch."},
+{id:3,name:"Bluetooth Speaker",category:"Electronics",price:3499,icon:"🔊",desc:"Portable wireless music speaker."},
+{id:4,name:"Fast USB Charger",category:"Electronics",price:1799,icon:"🔌",desc:"Fast charging adapter."},
+{id:5,name:"Power Bank",category:"Electronics",price:4999,icon:"🔋",desc:"Portable charging backup."},
+{id:6,name:"Laptop Stand",category:"Electronics",price:2299,icon:"💻",desc:"Adjustable laptop stand."},
+{id:7,name:"Wireless Mouse",category:"Electronics",price:1599,icon:"🖱️",desc:"Wireless mouse for work."},
+{id:8,name:"LED Desk Lamp",category:"Home",price:2499,icon:"💡",desc:"Modern adjustable LED lamp."},
+{id:9,name:"Water Bottle",category:"Home",price:1299,icon:"🥤",desc:"Reusable insulated bottle."},
+{id:10,name:"Bedsheet Set",category:"Home",price:3999,icon:"🛏️",desc:"Comfortable bedroom bedsheet set."},
+{id:11,name:"Storage Organizer",category:"Home",price:1899,icon:"🧺",desc:"Home storage organizer."},
+{id:12,name:"Nonstick Frying Pan",category:"Home",price:2799,icon:"🍳",desc:"Everyday cooking pan."},
+{id:13,name:"Baking Tool Set",category:"Baking",price:3199,icon:"🧁",desc:"Essential home baking tools."},
+{id:14,name:"Digital Kitchen Scale",category:"Baking",price:2199,icon:"⚖️",desc:"Accurate ingredient measurement."},
+{id:15,name:"Silicone Spatula Set",category:"Baking",price:999,icon:"🥄",desc:"Reusable baking spatulas."},
+{id:16,name:"Chocolate Gift Box",category:"Food",price:1599,icon:"🍫",desc:"Chocolate gift assortment."},
+{id:17,name:"Building Blocks",category:"Kids",price:2899,icon:"🧱",desc:"Creative construction toy."},
+{id:18,name:"Teddy Bear",category:"Kids",price:1999,icon:"🧸",desc:"Soft plush toy."},
+{id:19,name:"Art and Craft Kit",category:"Kids",price:1799,icon:"🎨",desc:"Creative art supplies."},
+{id:20,name:"School Backpack",category:"Kids",price:2599,icon:"🎒",desc:"Everyday school backpack."},
+{id:21,name:"Cotton T-Shirt",category:"Fashion",price:1499,icon:"👕",desc:"Casual everyday T-shirt."},
+{id:22,name:"Classic Hoodie",category:"Fashion",price:3499,icon:"🧥",desc:"Comfortable casual hoodie."},
+{id:23,name:"Shoulder Bag",category:"Fashion",price:2999,icon:"👜",desc:"Ladies everyday shoulder bag."},
+{id:24,name:"Sports Cap",category:"Fashion",price:899,icon:"🧢",desc:"Adjustable casual sports cap."},
+{id:25,name:"Baking Essentials Bundle",category:"Baking",price:4499,icon:"🍰",desc:"Selected baking essentials bundle."}
+];
+
+let cart = [];
+let currentCategory = "All";
+
+function renderProducts(){
+ const grid=document.getElementById("productsGrid");
+ grid.innerHTML="";
+ products.filter(p=>
+ (currentCategory==="All"||p.category===currentCategory) &&
+ p.name.toLowerCase().includes(
+ document.getElementById("search").value.toLowerCase()
+ )
+ ).forEach(p=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`
+   <div class="picture">${p.icon}</div>
+   <div class="info">
+    <small>${p.category}</small>
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <div class="price">PKR ${p.price.toLocaleString()}</div>
+    <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+   </div>`;
+  grid.appendChild(card);
+ });
+}
+
+function filterCategory(category,button){
+ currentCategory=category;
+ document.querySelectorAll(".filters button")
+ .forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
+}
+
+function searchProducts(e){
+ e.preventDefault();
+ currentCategory="All";
+ renderProducts();
+}
+
+document.getElementById("search").addEventListener("input",renderProducts);
+
+function addToCart(id){
+ const p=products.find(x=>x.id===id);
+ const existing=cart.find(x=>x.id===id);
+ if(existing) existing.qty++;
+ else cart.push({...p,qty:1});
+ updateCart();
+ openCart();
+}
+
+function updateCart(){
+ document.getElementById("count").textContent=
+ cart.reduce((s,p)=>s+p.qty,0);
+ const box=document.getElementById("cartItems");
+ box.innerHTML="";
+ let total=0;
+
+ cart.forEach(p=>{
+  total+=p.price*p.qty;
+  const line=document.createElement("div");
+  line.className="cart-item";
+  line.innerHTML=`
+   <span>${p.icon} ${p.name}<br>
+   PKR ${p.price.toLocaleString()} × ${p.qty}</span>
+   <button onclick="removeItem(${p.id})">Remove</button>`;
+  box.appendChild(line);
+ });
+ document.getElementById("total").textContent=
+ "Total: PKR "+total.toLocaleString();
+}
+
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ updateCart();
+}
+
+function openCart(){
+ document.getElementById("cart").classList.add("open");
+}
+function closeCart(){
+ document.getElementById("cart").classList.remove("open");
+}
+
+function checkout(){
+ if(!cart.length){alert("Your cart is empty.");return;}
+ closeCart();
+ document.getElementById("checkoutModal").classList.add("open");
+}
+function closeCheckout(){
+ document.getElementById("checkoutModal").classList.remove("open");
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const email=document.getElementById("customerEmail").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const payment=document.getElementById("payment").value;
+
+ if(!name||!phone||!address)return;
+
+ let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ let lines=cart.map(p=>
+ `${p.name} x ${p.qty} = PKR ${(p.price*p.qty).toLocaleString()}`
+ ).join("\n");
+
+ const message=
+ `NEW AYANSHOP ORDER\n\n`+
+ `Customer: ${name}\nPhone: ${phone}\nEmail: ${email}\n`+
+ `Address: ${address}\n\nProducts:\n${lines}\n\n`+
+ `Total: PKR ${total.toLocaleString()}\n`+
+ `Payment: ${payment}\n\nPlease confirm my order.`;
+
+ window.open(
+ "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),
+ "_blank"
+ );
+
+ closeCheckout();
+});
+
+function toggleChat(){
+ document.getElementById("chatWindow").classList.toggle("open");
+}
+
+async function askAI(e){
+ e.preventDefault();
+ const input=document.getElementById("aiInput");
+ const message=input.value.trim();
+ if(!message)return;
+
+ const box=document.getElementById("messages");
+ const user=document.createElement("p");
+ user.textContent="You: "+message;
+ box.appendChild(user);
+ input.value="";
+
+ try{
+  // Requires your Python Flask backend at /api/ai.
+  const response=await fetch("/api/ai",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
+  if(!response.ok)throw new Error("AI server unavailable");
+  const data=await response.json();
+  const reply=document.createElement("p");
+  reply.textContent="AI: "+data.reply;
+  box.appendChild(reply);
+ }catch(error){
+  const reply=document.createElement("p");
+  reply.textContent=
+   "AI connection is unavailable. Start the Python backend and configure your AI API key.";
+  box.appendChild(reply);
+ }
+ box.scrollTop=box.scrollHeight;
+}
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
